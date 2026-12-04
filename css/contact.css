@@ -186,3 +186,27 @@
         grid-template-columns: 1fr;
     }
 }
+.form-success {
+    align-items: center;
+    gap: 0.5rem;
+}
+
+[data-theme="light"] .form-success {
+    color: #0f766e;
+}
+
+.form-send-error {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+}
+
+.spinner {
+    display: inline-flex;
+    animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

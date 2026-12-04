@@ -8,6 +8,7 @@
 
 /* ── Full Project Card ── */
 .project-full-card {
+    scroll-margin-top: calc(var(--nav-h) + 1rem);
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -57,12 +58,31 @@
 .project-status {
     padding: 0.35rem 0.9rem;
     border-radius: 50px;
-    font-size: 0.78rem;
+    font-size: 0.8125rem;
     font-weight: 700;
     background: rgba(78, 205, 196, 0.12);
     color: var(--accent2);
     border: 1px solid rgba(78, 205, 196, 0.3);
     white-space: nowrap;
+}
+
+.project-status::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    margin-right: 0.45rem;
+    vertical-align: 0.1em;
+}
+
+[data-theme="light"] .project-status {
+    color: #0f766e;
+}
+
+[data-theme="light"] .project-status.ongoing {
+    color: #6d28d9;
 }
 
 .project-status.ongoing {
@@ -156,7 +176,8 @@
     }
 
     .project-status {
-        display: none;
+        grid-column: 1 / -1;
+        justify-self: start;
     }
 
     .project-body {
@@ -171,4 +192,63 @@
     object-fit: cover;
     flex-shrink: 0;
     border: 1px solid var(--border);
+}
+
+/* ── Quick Jump List ── */
+.project-jump {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.project-jump-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin-right: 0.25rem;
+}
+
+.project-jump-label:not(:first-child) {
+    margin-left: 0.75rem;
+}
+
+.project-jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0 0.9rem 0 0.5rem;
+    border-radius: 50px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.project-jump a:hover {
+    border-color: var(--accent1);
+    background: var(--surface-hov);
+}
+
+.project-jump img {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+}
+
+.project-jump .i {
+    width: 26px;
+    height: 16px;
+}
+
+@media (max-width: 768px) {
+    .project-jump-label {
+        flex-basis: 100%;
+        margin-left: 0 !important;
+    }
 }

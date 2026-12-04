@@ -4,6 +4,24 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07091a" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+    <link rel="canonical" href="https://sudenurkazan.com.tr/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sude Kazan" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content="Sude Kazan | Yazılım Mühendisi" />
+    <meta property="og:description" content="Sude Kazan — Bandırma Onyedi Eylül Üniversitesi Yazılım Mühendisliği 3. sınıf öğrencisi. Flutter ve web teknolojileri üzerine kişisel portföy sitesi." />
+    <meta property="og:url" content="https://sudenurkazan.com.tr/" />
+    <meta property="og:image" content="https://sudenurkazan.com.tr/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" />
+    <script>(function(d){d.classList.add('js');try{if(localStorage.getItem('sk-theme')==='light')d.setAttribute('data-theme','light')}catch(e){}setTimeout(function(){if(!window.SK_READY)d.classList.remove('js')},2500)})(document.documentElement);</script>
     <title>Sude Kazan | Yazılım Mühendisi</title>
     <meta name="description"
         content="Sude Kazan — Bandırma Onyedi Eylül Üniversitesi Yazılım Mühendisliği 3. sınıf öğrencisi. Flutter ve web teknolojileri üzerine kişisel portföy sitesi." />
@@ -24,9 +42,9 @@
             <a href="contact.html" data-i18n="nav.contact">İletişim</a>
         </div>
         <div class="nav-controls">
-            <button class="nav-ctrl-btn" id="theme-toggle" aria-label="Tema değiştir">🌙</button>
-            <button class="nav-ctrl-btn lang-btn" id="lang-toggle" aria-label="Dil değiştir">EN</button>
-            <button class="hamburger" id="hamburger" aria-label="Menü">
+            <button class="nav-ctrl-btn" id="theme-toggle" aria-label="Tema değiştir" data-i18n-aria="common.theme"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+            <button class="nav-ctrl-btn lang-btn" id="lang-toggle" aria-label="Dili İngilizceye çevir" data-i18n-aria="common.lang">EN</button>
+            <button class="hamburger" id="hamburger" aria-label="Menüyü aç" data-i18n-aria="common.menu" aria-expanded="false" aria-controls="nav-links">
                 <span></span><span></span><span></span>
             </button>
         </div>
@@ -76,10 +94,10 @@
                 <!-- Photo -->
                 <div class="hero-photo-wrap fade-up fade-up-delay-2">
                     <div class="hero-photo-ring">
-                        <div class="hero-photo-inner">🧑‍💻</div>
+                        <div class="hero-photo-inner monogram" aria-hidden="true">SK</div>
                     </div>
-                    <div class="floating-badge b1"><span>📱</span> Flutter & Dart</div>
-                    <div class="floating-badge b2"><span>🌐</span> Web Dev</div>
+                    <div class="floating-badge b1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg> Flutter & Dart</div>
+                    <div class="floating-badge b2"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> Web Dev</div>
                 </div>
             </div>
         </section>
@@ -89,28 +107,28 @@
             <p class="quick-nav-title" data-i18n="index.exploreTitle">Keşfet</p>
             <div class="quick-nav-grid">
                 <a href="about.html" class="quick-card fade-up">
-                    <div class="quick-card-icon">🧑‍🎓</div>
+                    <div class="quick-card-icon"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
                     <div>
                         <span data-i18n="index.qAbout">Hakkımda</span>
                         <small data-i18n="index.qAboutSub">Eğitim & Beceriler</small>
                     </div>
                 </a>
                 <a href="experience.html" class="quick-card fade-up fade-up-delay-1">
-                    <div class="quick-card-icon">💼</div>
+                    <div class="quick-card-icon"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
                     <div>
                         <span data-i18n="index.qExp">Staj</span>
                         <small data-i18n="index.qExpSub">Qapgan Mühendislik</small>
                     </div>
                 </a>
                 <a href="projects.html" class="quick-card fade-up fade-up-delay-2">
-                    <div class="quick-card-icon">🚀</div>
+                    <div class="quick-card-icon"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
                     <div>
                         <span data-i18n="index.qProjects">Projeler</span>
                         <small data-i18n="index.qProjectsSub">6 proje · 3 canlı</small>
                     </div>
                 </a>
                 <a href="contact.html" class="quick-card fade-up fade-up-delay-3">
-                    <div class="quick-card-icon">✉️</div>
+                    <div class="quick-card-icon"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
                     <div>
                         <span data-i18n="index.qContact">İletişim</span>
                         <small data-i18n="index.qContactSub">Bana ulaşın</small>
@@ -127,8 +145,8 @@
             <a href="experience.html" data-i18n="nav.experience">Staj</a>
             <a href="projects.html" data-i18n="nav.projects">Projeler</a>
             <a href="contact.html" data-i18n="nav.contact">İletişim</a>
-            <a href="https://www.linkedin.com/in/sude-kazan-0478b9297/" target="_blank">LinkedIn</a>
-            <a href="https://github.com/sudekazan" target="_blank">GitHub</a>
+            <a href="https://www.linkedin.com/in/sude-kazan-0478b9297/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/sudekazan" target="_blank" rel="noopener">GitHub</a>
         </div>
         <p data-i18n="footer.rights">© 2026 <strong>Sude Kazan</strong> — Tüm hakları saklıdır.</p>
     </footer>

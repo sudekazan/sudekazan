@@ -120,3 +120,6 @@
         position: static;
     }
 }
+[data-theme="light"] .company-meta-item .icon {
+    color: #0f766e;
+}

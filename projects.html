@@ -4,6 +4,24 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07091a" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+    <link rel="canonical" href="https://sudenurkazan.com.tr/projects.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sude Kazan" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content="Projeler | Sude Kazan" />
+    <meta property="og:description" content="Sude Kazan'ın geliştirdiği projeler: Tarifly, Taşbaz, Ödeşelim, Yanyana ve Kelimebaz Flutter uygulamaları ile HTM Moda web sitesi." />
+    <meta property="og:url" content="https://sudenurkazan.com.tr/projects.html" />
+    <meta property="og:image" content="https://sudenurkazan.com.tr/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" />
+    <script>(function(d){d.classList.add('js');try{if(localStorage.getItem('sk-theme')==='light')d.setAttribute('data-theme','light')}catch(e){}setTimeout(function(){if(!window.SK_READY)d.classList.remove('js')},2500)})(document.documentElement);</script>
     <title>Projeler | Sude Kazan</title>
     <meta name="description"
         content="Sude Kazan'ın geliştirdiği projeler: Tarifly, Taşbaz, Ödeşelim, Yanyana ve Kelimebaz Flutter uygulamaları ile HTM Moda web sitesi." />
@@ -23,9 +41,9 @@
             <a href="contact.html" data-i18n="nav.contact">İletişim</a>
         </div>
         <div class="nav-controls">
-            <button class="nav-ctrl-btn" id="theme-toggle" aria-label="Tema değiştir">🌙</button>
-            <button class="nav-ctrl-btn lang-btn" id="lang-toggle" aria-label="Dil değiştir">EN</button>
-            <button class="hamburger" id="hamburger" aria-label="Menü">
+            <button class="nav-ctrl-btn" id="theme-toggle" aria-label="Tema değiştir" data-i18n-aria="common.theme"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+            <button class="nav-ctrl-btn lang-btn" id="lang-toggle" aria-label="Dili İngilizceye çevir" data-i18n-aria="common.lang">EN</button>
+            <button class="hamburger" id="hamburger" aria-label="Menüyü aç" data-i18n-aria="common.menu" aria-expanded="false" aria-controls="nav-links">
                 <span></span><span></span><span></span>
             </button>
         </div>
@@ -42,15 +60,26 @@
 
         <div class="container projects-section">
 
+            <nav class="project-jump fade-up" aria-label="Projelere hızlı erişim" data-i18n-aria="projects.jumpLabel">
+                <span class="project-jump-label" data-i18n="projects.jumpMobile">Mobil uygulamalar</span>
+                <a href="#tarifly"><img src="img/apps/tarifly.png" alt="" width="26" height="26" />Tarifly</a>
+                <a href="#tasbaz"><img src="img/apps/tasbaz.png" alt="" width="26" height="26" />Taşbaz</a>
+                <a href="#odeselim"><img src="img/apps/odeselim.png" alt="" width="26" height="26" />Ödeşelim</a>
+                <a href="#yanyana"><img src="img/apps/yanyana.png" alt="" width="26" height="26" />Yanyana</a>
+                <a href="#kelimebaz"><img src="img/apps/kelimebaz.png" alt="" width="26" height="26" />Kelimebaz</a>
+                <span class="project-jump-label" data-i18n="projects.jumpWeb">Web</span>
+                <a href="#htm-moda"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>HTM Moda</a>
+            </nav>
+
             <!-- ── Tarifly ── -->
-            <div class="project-full-card fade-up">
+            <div class="project-full-card fade-up" id="tarifly">
                 <div class="project-header">
                     <img class="project-icon" src="img/apps/tarifly.png" alt="Tarifly" width="64" height="64" />
                     <div class="project-header-text">
                         <h2>Tarifly — Tarif Defteri</h2>
                         <p>Flutter · Dart · Firebase · Node.js · RevenueCat · AdMob</p>
                     </div>
-                    <span class="project-status" data-i18n="projects.statusLive">🟢 App Store &amp; Google Play</span>
+                    <span class="project-status" data-i18n="projects.statusLive">App Store &amp; Google Play</span>
                 </div>
                 <div class="project-body">
                     <div>
@@ -87,12 +116,11 @@
                             <h4 data-i18n="projects.linksLabel">Bağlantılar</h4>
                             <div class="project-links-row">
                                 <a href="https://apps.apple.com/tr/app/id6759447259" target="_blank" rel="noopener"
-                                    class="project-link-btn" data-i18n="projects.linkAppStore">📱 App Store'da Gör</a>
+                                    class="project-link-btn"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg><span data-i18n="projects.linkAppStore">App Store'da Gör</span></a>
                                 <a href="https://play.google.com/store/apps/details?id=com.sudekazan.tarif_defteri_yeni"
-                                    target="_blank" rel="noopener" class="project-link-btn"
-                                    data-i18n="projects.linkPlay">▶ Google Play'de Gör</a>
+                                    target="_blank" rel="noopener" class="project-link-btn"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg><span data-i18n="projects.linkPlay">Google Play'de Gör</span></a>
                                 <a href="https://github.com/sudekazan/tarifDefteri" target="_blank" rel="noopener"
-                                    class="project-link-btn" data-i18n="projects.linkGithub">💻 Kaynak Kod (GitHub)</a>
+                                    class="project-link-btn"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span data-i18n="projects.linkGithub">Kaynak Kod (GitHub)</span></a>
                             </div>
                         </div>
                     </div>
@@ -100,14 +128,14 @@
             </div>
 
             <!-- ── Taşbaz ── -->
-            <div class="project-full-card fade-up">
+            <div class="project-full-card fade-up" id="tasbaz">
                 <div class="project-header">
                     <img class="project-icon" src="img/apps/tasbaz.png" alt="Taşbaz" width="64" height="64" />
                     <div class="project-header-text">
                         <h2>Taşbaz — 101 Okey Hesaplayıcı</h2>
                         <p>Flutter · Dart · Node.js · Docker · AdMob</p>
                     </div>
-                    <span class="project-status" data-i18n="projects.statusLive">🟢 App Store &amp; Google Play</span>
+                    <span class="project-status" data-i18n="projects.statusLive">App Store &amp; Google Play</span>
                 </div>
                 <div class="project-body">
                     <div>
@@ -142,12 +170,11 @@
                             <h4 data-i18n="projects.linksLabel">Bağlantılar</h4>
                             <div class="project-links-row">
                                 <a href="https://apps.apple.com/tr/app/id6772588073" target="_blank" rel="noopener"
-                                    class="project-link-btn" data-i18n="projects.linkAppStore">📱 App Store'da Gör</a>
+                                    class="project-link-btn"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg><span data-i18n="projects.linkAppStore">App Store'da Gör</span></a>
                                 <a href="https://play.google.com/store/apps/details?id=com.sudekazan.okey_hesap"
-                                    target="_blank" rel="noopener" class="project-link-btn"
-                                    data-i18n="projects.linkPlay">▶ Google Play'de Gör</a>
+                                    target="_blank" rel="noopener" class="project-link-btn"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg><span data-i18n="projects.linkPlay">Google Play'de Gör</span></a>
                                 <a href="https://github.com/sudekazan/okey_hesap" target="_blank" rel="noopener"
-                                    class="project-link-btn" data-i18n="projects.linkGithub">💻 Kaynak Kod (GitHub)</a>
+                                    class="project-link-btn"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span data-i18n="projects.linkGithub">Kaynak Kod (GitHub)</span></a>
                             </div>
                         </div>
                     </div>
@@ -155,14 +182,14 @@
             </div>
 
             <!-- ── Ödeşelim ── -->
-            <div class="project-full-card fade-up">
+            <div class="project-full-card fade-up" id="odeselim">
                 <div class="project-header">
                     <img class="project-icon" src="img/apps/odeselim.png" alt="Ödeşelim" width="64" height="64" />
                     <div class="project-header-text">
                         <h2>Ödeşelim — Ev Masraflarını Bölüş</h2>
                         <p>Flutter · Riverpod · Firebase · TypeScript · RevenueCat</p>
                     </div>
-                    <span class="project-status ongoing" data-i18n="projects.statusSoon">🚀 Yakında</span>
+                    <span class="project-status ongoing" data-i18n="projects.statusSoon">Yakında</span>
                 </div>
                 <div class="project-body">
                     <div>
@@ -199,7 +226,7 @@
                             <h4 data-i18n="projects.linksLabel">Bağlantılar</h4>
                             <div class="project-links-row">
                                 <a href="https://github.com/sudekazan/ev_arkadasligi" target="_blank" rel="noopener"
-                                    class="project-link-btn" data-i18n="projects.linkGithub">💻 Kaynak Kod (GitHub)</a>
+                                    class="project-link-btn"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span data-i18n="projects.linkGithub">Kaynak Kod (GitHub)</span></a>
                             </div>
                         </div>
                     </div>
@@ -207,14 +234,14 @@
             </div>
 
             <!-- ── Yanyana ── -->
-            <div class="project-full-card fade-up">
+            <div class="project-full-card fade-up" id="yanyana">
                 <div class="project-header">
                     <img class="project-icon" src="img/apps/yanyana.png" alt="Yanyana" width="64" height="64" />
                     <div class="project-header-text">
                         <h2>Yanyana — Çiftler İçin</h2>
                         <p>Flutter · Provider · Firebase · Cloud Functions · RevenueCat</p>
                     </div>
-                    <span class="project-status ongoing" data-i18n="projects.statusSoon">🚀 Yakında</span>
+                    <span class="project-status ongoing" data-i18n="projects.statusSoon">Yakında</span>
                 </div>
                 <div class="project-body">
                     <div>
@@ -250,7 +277,7 @@
                             <h4 data-i18n="projects.linksLabel">Bağlantılar</h4>
                             <div class="project-links-row">
                                 <a href="https://github.com/sudekazan/ciftapp" target="_blank" rel="noopener"
-                                    class="project-link-btn" data-i18n="projects.linkGithub">💻 Kaynak Kod (GitHub)</a>
+                                    class="project-link-btn"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span data-i18n="projects.linkGithub">Kaynak Kod (GitHub)</span></a>
                             </div>
                         </div>
                     </div>
@@ -258,14 +285,14 @@
             </div>
 
             <!-- ── Kelimebaz ── -->
-            <div class="project-full-card fade-up">
+            <div class="project-full-card fade-up" id="kelimebaz">
                 <div class="project-header">
                     <img class="project-icon" src="img/apps/kelimebaz.png" alt="Kelimebaz" width="64" height="64" />
                     <div class="project-header-text">
                         <h2>Kelimebaz — Tabu Oyunu</h2>
                         <p>Flutter · Dart · AdMob · In-App Purchase</p>
                     </div>
-                    <span class="project-status ongoing" data-i18n="projects.statusSoon">🚀 Yakında</span>
+                    <span class="project-status ongoing" data-i18n="projects.statusSoon">Yakında</span>
                 </div>
                 <div class="project-body">
                     <div>
@@ -302,7 +329,7 @@
                             <h4 data-i18n="projects.linksLabel">Bağlantılar</h4>
                             <div class="project-links-row">
                                 <a href="https://github.com/sudekazan/Tabu-Oyunu" target="_blank" rel="noopener"
-                                    class="project-link-btn" data-i18n="projects.linkGithub">💻 Kaynak Kod (GitHub)</a>
+                                    class="project-link-btn"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span data-i18n="projects.linkGithub">Kaynak Kod (GitHub)</span></a>
                             </div>
                         </div>
                     </div>
@@ -310,14 +337,14 @@
             </div>
 
             <!-- ── HTM Moda ── -->
-            <div class="project-full-card fade-up">
+            <div class="project-full-card fade-up" id="htm-moda">
                 <div class="project-header">
-                    <div class="project-emoji">🛍️</div>
+                    <div class="project-emoji"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
                     <div class="project-header-text">
                         <h2>HTM Moda — Kurumsal Web Sitesi</h2>
                         <p>HTML · CSS · JavaScript · Responsive Tasarım</p>
                     </div>
-                    <span class="project-status" data-i18n="projects.htmStatus">🟢 Canlı</span>
+                    <span class="project-status" data-i18n="projects.htmStatus">Canlı</span>
                 </div>
                 <div class="project-body">
                     <div>
@@ -351,10 +378,10 @@
                         <div class="sidebar-block">
                             <h4 data-i18n="projects.linksLabel">Bağlantılar</h4>
                             <div class="project-links-row">
-                                <a href="https://www.google.com/search?q=htmmoda.com.tr" target="_blank" rel="noopener"
-                                    class="project-link-btn" data-i18n="projects.htmLink">🌐 Canlı Siteyi Gör</a>
+                                <a href="https://htmmoda.com.tr" target="_blank" rel="noopener"
+                                    class="project-link-btn"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span data-i18n="projects.htmLink">Canlı Siteyi Gör</span></a>
                                 <a href="https://github.com/sudekazan/butik_magaza_web" target="_blank" rel="noopener"
-                                    class="project-link-btn" data-i18n="projects.linkGithub">💻 Kaynak Kod (GitHub)</a>
+                                    class="project-link-btn"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span data-i18n="projects.linkGithub">Kaynak Kod (GitHub)</span></a>
                             </div>
                         </div>
                     </div>
@@ -370,8 +397,8 @@
             <a href="experience.html" data-i18n="nav.experience">Staj</a>
             <a href="projects.html" data-i18n="nav.projects">Projeler</a>
             <a href="contact.html" data-i18n="nav.contact">İletişim</a>
-            <a href="https://www.linkedin.com/in/sude-kazan-0478b9297/" target="_blank">LinkedIn</a>
-            <a href="https://github.com/sudekazan" target="_blank">GitHub</a>
+            <a href="https://www.linkedin.com/in/sude-kazan-0478b9297/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/sudekazan" target="_blank" rel="noopener">GitHub</a>
         </div>
         <p data-i18n="footer.rights">© 2026 <strong>Sude Kazan</strong> — Tüm hakları saklıdır.</p>
     </footer>
