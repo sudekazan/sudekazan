@@ -1,18 +1,16 @@
 // ============================================================
-//  SUDE KAZAN — Portfolio Shared Script
-//  Features: navbar scroll, hamburger, active link,
-//            fade-up animations, typing effect,
-//            dark/light theme toggle, TR/EN language toggle,
-//            contact form validation
+//  SUDE KAZAN — Site script
+//  Theme (system / light / dark), TR/EN language, nav state,
+//  reveal on scroll, contact form
 // ============================================================
 
 (function () {
 
     const html = document.documentElement;
     const T = window.TRANSLATIONS || {};
-    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // localStorage can throw (private mode, file/data URLs); never let it break the page
+    // localStorage can throw (private mode, file URLs); never let it break the page
     const store = {
         get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
         set(key, val) { try { localStorage.setItem(key, val); } catch (e) { /* ignore */ } },
@@ -26,42 +24,31 @@
     };
     const icon = name => `<svg ${ICON_ATTRS}>${ICONS[name]}</svg>`;
 
-    let currentLang = store.get('sk-lang') || 'tr';
+    let currentLang = store.get('sk-lang') === 'en' ? 'en' : 'tr';
     const t = (ns, key, fallback) => (T[ns] && T[ns][key] && T[ns][key][currentLang]) || fallback;
 
-    /* ─────────────────────────────────────────
-       1. THEME TOGGLE (dark / light)
-    ───────────────────────────────────────── */
+    /* ── 1. Theme ── */
     const themeBtn = document.getElementById('theme-toggle');
-    const THEME_KEY = 'sk-theme';
-    let currentTheme = store.get(THEME_KEY) || 'dark';
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const isDark = () => {
+        const set = html.getAttribute('data-theme');
+        return set ? set === 'dark' : systemDark.matches;
+    };
+    const syncThemeIcon = () => { if (themeBtn) themeBtn.innerHTML = icon(isDark() ? 'sun' : 'moon'); };
 
-    function applyTheme(theme) {
-        currentTheme = theme;
-        if (theme === 'light') {
-            html.setAttribute('data-theme', 'light');
-            if (themeBtn) themeBtn.innerHTML = icon('sun');
-        } else {
-            html.removeAttribute('data-theme');
-            if (themeBtn) themeBtn.innerHTML = icon('moon');
-        }
-        store.set(THEME_KEY, theme);
-    }
-
-    applyTheme(currentTheme);
-
+    syncThemeIcon();
+    systemDark.addEventListener('change', syncThemeIcon);
     if (themeBtn) {
         themeBtn.addEventListener('click', () => {
-            applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+            const next = isDark() ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            store.set('sk-theme', next);
+            syncThemeIcon();
         });
     }
 
-    /* ─────────────────────────────────────────
-       2. LANGUAGE TOGGLE (tr / en)
-    ───────────────────────────────────────── */
+    /* ── 2. Language ── */
     const langBtn = document.getElementById('lang-toggle');
-    const LANG_KEY = 'sk-lang';
-    const langListeners = [];
 
     function lookup(key) {
         const [ns, k] = key.split('.');
@@ -72,177 +59,109 @@
     function applyLang(lang) {
         currentLang = lang;
         if (langBtn) langBtn.textContent = lang === 'tr' ? 'EN' : 'TR';
-        store.set(LANG_KEY, lang);
+        store.set('sk-lang', lang);
 
-        // Use innerHTML for strings that may contain HTML tags (<span>, <strong>…)
+        // innerHTML: some strings carry markup (<span class="serif">)
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const val = lookup(el.getAttribute('data-i18n'));
             if (val !== undefined) el.innerHTML = val;
         });
-        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-            const val = lookup(el.getAttribute('data-i18n-placeholder'));
-            if (val !== undefined) el.setAttribute('placeholder', val);
-        });
-        document.querySelectorAll('[data-i18n-aria]').forEach(el => {
-            const val = lookup(el.getAttribute('data-i18n-aria'));
-            if (val !== undefined) el.setAttribute('aria-label', val);
-        });
-
-        html.setAttribute('lang', lang === 'tr' ? 'tr' : 'en');
-        langListeners.forEach(fn => fn(lang));
-    }
-
-    applyLang(currentLang);
-
-    if (langBtn) {
-        langBtn.addEventListener('click', () => {
-            applyLang(currentLang === 'tr' ? 'en' : 'tr');
-        });
-    }
-
-    /* ─────────────────────────────────────────
-       3. NAVBAR — scroll state
-    ───────────────────────────────────────── */
-    const navbar = document.querySelector('.navbar');
-    if (navbar) {
-        window.addEventListener('scroll', () => {
-            navbar.classList.toggle('scrolled', window.scrollY > 20);
-        }, { passive: true });
-    }
-
-    /* ─────────────────────────────────────────
-       4. HAMBURGER MENU
-    ───────────────────────────────────────── */
-    const hamburger = document.querySelector('.hamburger');
-    const navLinks = document.querySelector('.nav-links');
-    if (hamburger && navLinks) {
-        const setOpen = open => {
-            hamburger.classList.toggle('open', open);
-            navLinks.classList.toggle('open', open);
-            hamburger.setAttribute('aria-expanded', String(open));
-        };
-        hamburger.addEventListener('click', () => setOpen(!navLinks.classList.contains('open')));
-        navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
-    }
-
-    /* ─────────────────────────────────────────
-       5. ACTIVE NAV LINK
-    ───────────────────────────────────────── */
-    const page = location.pathname.split('/').pop() || 'index.html';
-    document.querySelectorAll('.nav-links a').forEach(a => {
-        if (a.getAttribute('href') === page) {
-            a.classList.add('active');
-            a.setAttribute('aria-current', 'page');
-        }
-    });
-
-    /* ─────────────────────────────────────────
-       6. SCROLL FADE-UP ANIMATIONS
-    ───────────────────────────────────────── */
-    const fadeEls = document.querySelectorAll('.fade-up');
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-        fadeEls.forEach(el => el.classList.add('visible'));
-    } else {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach(e => {
-                    if (e.isIntersecting) {
-                        e.target.classList.add('visible');
-                        observer.unobserve(e.target);
-                    }
+        [['data-i18n-placeholder', 'placeholder'], ['data-i18n-aria', 'aria-label'], ['data-i18n-alt', 'alt']]
+            .forEach(([attr, target]) => {
+                document.querySelectorAll(`[${attr}]`).forEach(el => {
+                    const val = lookup(el.getAttribute(attr));
+                    if (val !== undefined) el.setAttribute(target, val);
                 });
-            },
-            { threshold: 0.12 }
-        );
-        fadeEls.forEach(el => observer.observe(el));
-    }
-
-    /* ─────────────────────────────────────────
-       7. TYPING EFFECT (hero page)
-    ───────────────────────────────────────── */
-    const typingEl = document.getElementById('typing-text');
-    if (typingEl) {
-        const phrases = () => t('index', 'typingPhrases', ['Yazılım Mühendisi']);
-
-        if (reduceMotion) {
-            // Show a static phrase instead of animating
-            const showStatic = () => { typingEl.textContent = phrases()[0]; };
-            showStatic();
-            langListeners.push(showStatic);
-        } else {
-            let phraseIdx = 0, charIdx = 0, deleting = false;
-            const type = () => {
-                const list = phrases();
-                if (phraseIdx >= list.length) phraseIdx = 0;
-                const current = list[phraseIdx];
-                typingEl.textContent = current.substring(0, charIdx);
-                if (!deleting) {
-                    charIdx++;
-                    if (charIdx > current.length) { deleting = true; setTimeout(type, 1500); return; }
-                } else {
-                    charIdx--;
-                    if (charIdx === 0) { deleting = false; phraseIdx = (phraseIdx + 1) % list.length; }
-                }
-                setTimeout(type, deleting ? 50 : 90);
-            };
-            type();
-        }
-    }
-
-    /* ─────────────────────────────────────────
-       8. CONTACT FORM
-    ───────────────────────────────────────── */
-    const form = document.getElementById('contact-form');
-    if (form) {
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            let valid = true;
-
-            form.querySelectorAll('[required]').forEach(field => {
-                const err = field.parentElement.querySelector('.form-error');
-                if (!field.value.trim()) {
-                    if (err) { err.style.display = 'block'; }
-                    field.style.borderColor = '#f87171';
-                    field.setAttribute('aria-invalid', 'true');
-                    valid = false;
-                } else {
-                    if (err) err.style.display = 'none';
-                    field.style.borderColor = '';
-                    field.removeAttribute('aria-invalid');
-                }
             });
 
-            // Email validation
-            const emailField = form.querySelector('#email');
-            if (emailField && emailField.value.trim()) {
-                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                const emailErr = emailField.parentElement.querySelector('.form-error');
-                if (!re.test(emailField.value.trim())) {
-                    if (emailErr) {
-                        emailErr.textContent = t('contact', 'errEmail', 'Lütfen geçerli bir e-posta girin.');
-                        emailErr.style.display = 'block';
-                    }
-                    emailField.style.borderColor = '#f87171';
-                    emailField.setAttribute('aria-invalid', 'true');
-                    valid = false;
+        html.setAttribute('lang', lang);
+    }
+
+    if (currentLang !== 'tr') applyLang(currentLang);
+    else if (langBtn) langBtn.textContent = 'EN';
+
+    if (langBtn) {
+        langBtn.addEventListener('click', () => applyLang(currentLang === 'tr' ? 'en' : 'tr'));
+    }
+
+    /* ── 3. Nav: border on scroll + active section ── */
+    const nav = document.getElementById('nav');
+    if (nav) {
+        const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+    if ('IntersectionObserver' in window && navLinks.length) {
+        const byId = new Map(navLinks.map(a => [a.getAttribute('href').slice(1), a]));
+        const sectionObserver = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                const link = byId.get(e.target.id);
+                if (!link) return;
+                if (e.isIntersecting) {
+                    navLinks.forEach(a => { a.classList.remove('active'); a.removeAttribute('aria-current'); });
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'true');
+                } else {
+                    link.classList.remove('active');
+                    link.removeAttribute('aria-current');
                 }
-            }
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        byId.forEach((_, id) => { const s = document.getElementById(id); if (s) sectionObserver.observe(s); });
+    }
 
-            if (!valid) {
-                const firstInvalid = form.querySelector('[aria-invalid="true"]');
-                if (firstInvalid) firstInvalid.focus();
-                return;
-            }
+    /* ── 4. Reveal on scroll ── */
+    const revealEls = document.querySelectorAll('.reveal');
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach(el => el.classList.add('in'));
+    } else {
+        const io = new IntersectionObserver(entries => entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }), { threshold: 0.1 });
+        revealEls.forEach(el => io.observe(el));
+    }
 
-            // Submit to Formspree
+    /* ── 5. Contact form ── */
+    const form = document.getElementById('contact-form');
+    if (form) {
+        const success = document.getElementById('form-success');
+        const sendError = document.getElementById('form-send-error');
+        const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        const setInvalid = (field, invalid) => {
+            const err = field.parentElement.querySelector('.form-error');
+            if (err) err.style.display = invalid ? 'block' : 'none';
+            if (invalid) field.setAttribute('aria-invalid', 'true');
+            else field.removeAttribute('aria-invalid');
+        };
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let firstInvalid = null;
+
+            form.querySelectorAll('[required]').forEach(field => {
+                const value = field.value.trim();
+                const invalid = !value || (field.type === 'email' && !emailRe.test(value));
+                setInvalid(field, invalid);
+                if (invalid && !firstInvalid) firstInvalid = field;
+            });
+
+            if (firstInvalid) { firstInvalid.focus(); return; }
+
             const submitBtn = form.querySelector('button[type="submit"]');
-            const originalBtnText = submitBtn.innerHTML;
-            submitBtn.innerHTML = `<span class="spinner">${icon('loader')}</span> <span>${t('contact', 'sending', 'Gönderiliyor...')}</span>`;
+            const originalBtn = submitBtn.innerHTML;
+            submitBtn.innerHTML = `<span class="spinner">${icon('loader')}</span><span>${t('contact', 'sending', 'Gönderiliyor...')}</span>`;
             submitBtn.disabled = true;
+            if (success) success.hidden = true;
+            if (sendError) sendError.hidden = true;
 
-            const formError = document.getElementById('form-send-error');
-            if (formError) formError.style.display = 'none';
+            const showError = key => {
+                if (!sendError) return;
+                sendError.textContent = t('contact', key, '');
+                sendError.hidden = false;
+            };
 
             fetch(form.action, {
                 method: form.method,
@@ -250,34 +169,23 @@
                 headers: { 'Accept': 'application/json' }
             }).then(response => {
                 if (response.ok) {
-                    const success = document.getElementById('form-success');
+                    form.reset();
                     if (success) {
-                        success.style.display = 'flex';
-                        form.reset();
-                        setTimeout(() => { success.style.display = 'none'; }, 5000);
+                        success.hidden = false;
+                        setTimeout(() => { success.hidden = true; }, 6000);
                     }
-                } else if (formError) {
-                    formError.textContent = t('contact', 'errSend', 'Mesaj gönderilemedi. Lütfen biraz sonra tekrar deneyin.');
-                    formError.style.display = 'block';
+                } else {
+                    showError('errSend');
                 }
-            }).catch(() => {
-                if (formError) {
-                    formError.textContent = t('contact', 'errNetwork', 'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.');
-                    formError.style.display = 'block';
-                }
-            }).finally(() => {
-                submitBtn.innerHTML = originalBtnText;
-                submitBtn.disabled = false;
-            });
+            }).catch(() => showError('errNetwork'))
+                .finally(() => {
+                    submitBtn.innerHTML = originalBtn;
+                    submitBtn.disabled = false;
+                });
         });
 
         form.querySelectorAll('input, textarea').forEach(field => {
-            field.addEventListener('input', () => {
-                const err = field.parentElement.querySelector('.form-error');
-                if (err) err.style.display = 'none';
-                field.style.borderColor = '';
-                field.removeAttribute('aria-invalid');
-            });
+            field.addEventListener('input', () => setInvalid(field, false));
         });
     }
 

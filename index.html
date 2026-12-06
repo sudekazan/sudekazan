@@ -4,15 +4,20 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07091a" />
+    <title>Sude Kazan | Mobil uygulama geliştirici</title>
+    <meta name="description"
+        content="Sude Kazan — Flutter ve Firebase ile uçtan uca mobil uygulamalar geliştiren Yazılım Mühendisliği öğrencisi. Tarifly, Taşbaz, Ödeşelim, Yanyana ve Kelimebaz." />
+    <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
     <link rel="canonical" href="https://sudenurkazan.com.tr/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Sude Kazan" />
     <meta property="og:locale" content="tr_TR" />
-    <meta property="og:title" content="Sude Kazan | Yazılım Mühendisi" />
-    <meta property="og:description" content="Sude Kazan — Bandırma Onyedi Eylül Üniversitesi Yazılım Mühendisliği 3. sınıf öğrencisi. Flutter ve web teknolojileri üzerine kişisel portföy sitesi." />
+    <meta property="og:title" content="Sude Kazan | Mobil uygulama geliştirici" />
+    <meta property="og:description"
+        content="Flutter ve Firebase ile uçtan uca mobil uygulamalar. Beş uygulamanın ikisi App Store ve Google Play'de yayında." />
     <meta property="og:url" content="https://sudenurkazan.com.tr/" />
     <meta property="og:image" content="https://sudenurkazan.com.tr/img/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -20,135 +25,346 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" />
-    <script>(function(d){d.classList.add('js');try{if(localStorage.getItem('sk-theme')==='light')d.setAttribute('data-theme','light')}catch(e){}setTimeout(function(){if(!window.SK_READY)d.classList.remove('js')},2500)})(document.documentElement);</script>
-    <title>Sude Kazan | Yazılım Mühendisi</title>
-    <meta name="description"
-        content="Sude Kazan — Bandırma Onyedi Eylül Üniversitesi Yazılım Mühendisliği 3. sınıf öğrencisi. Flutter ve web teknolojileri üzerine kişisel portföy sitesi." />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" />
+    <script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('sk-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}setTimeout(function(){if(!window.SK_READY)d.classList.remove('js')},2500)})(document.documentElement);</script>
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/index.css" />
 </head>
 
 <body>
+    <a class="skip" href="#main" data-i18n="common.skip">İçeriğe geç</a>
 
-    <!-- ── Navbar ── -->
-    <nav class="navbar" id="navbar">
-        <a href="index.html" class="nav-logo">Sude Kazan</a>
-        <div class="nav-links" id="nav-links">
-            <a href="index.html" data-i18n="nav.home">Ana Sayfa</a>
-            <a href="about.html" data-i18n="nav.about">Hakkımda</a>
-            <a href="experience.html" data-i18n="nav.experience">Staj</a>
-            <a href="projects.html" data-i18n="nav.projects">Projeler</a>
-            <a href="contact.html" data-i18n="nav.contact">İletişim</a>
+    <header class="nav" id="nav">
+        <div class="wrap">
+            <a href="#top" class="logo">Sude Kazan</a>
+            <nav class="nav-links" aria-label="Bölümler" data-i18n-aria="common.navLabel">
+                <a href="#uygulamalar" data-i18n="nav.apps">Uygulamalar</a>
+                <a href="#hakkimda" data-i18n="nav.about">Hakkımda</a>
+                <a href="#deneyim" data-i18n="nav.exp">Deneyim</a>
+                <a href="#iletisim" class="keep" data-i18n="nav.contact">İletişim</a>
+            </nav>
+            <div class="nav-controls">
+                <button class="icon-btn lang-btn" id="lang-toggle" aria-label="Dili İngilizceye çevir"
+                    data-i18n-aria="common.lang">EN</button>
+                <button class="icon-btn" id="theme-toggle" aria-label="Temayı değiştir"
+                    data-i18n-aria="common.theme"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+            </div>
         </div>
-        <div class="nav-controls">
-            <button class="nav-ctrl-btn" id="theme-toggle" aria-label="Tema değiştir" data-i18n-aria="common.theme"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
-            <button class="nav-ctrl-btn lang-btn" id="lang-toggle" aria-label="Dili İngilizceye çevir" data-i18n-aria="common.lang">EN</button>
-            <button class="hamburger" id="hamburger" aria-label="Menüyü aç" data-i18n-aria="common.menu" aria-expanded="false" aria-controls="nav-links">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
+    </header>
 
-    <!-- ── Hero ── -->
-    <div class="page-wrapper">
-        <section class="hero-section">
-            <div class="hero-inner">
-                <!-- Text -->
-                <div class="fade-up">
-                    <p class="hero-greeting" data-i18n="index.greeting">👋 Merhaba, ben</p>
-                    <h1 class="hero-name">Sude <span class="grad-text">Kazan</span></h1>
-                    <div class="hero-typing-wrapper">
-                        <span id="typing-text"></span><span class="cursor"></span>
+    <main id="main">
+        <!-- ── Hero ── -->
+        <div class="hero" id="top">
+            <div class="wrap">
+                <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span><span
+                        data-i18n="hero.eyebrow">Yeni fırsatlara açığım · Yazılım Mühendisliği öğrencisi</span></p>
+                <h1 class="reveal" data-i18n="hero.title">Fikirden mağazaya, <span class="serif">uçtan uca</span>
+                    mobil uygulamalar.</h1>
+                <p class="lead reveal" data-i18n="hero.lead">Ben Sude. Flutter ve Firebase ile uygulamaları
+                    tasarımından yayınına kadar tek başıma geliştiriyorum. Beş uygulamamın ikisi App Store ve Google
+                    Play'de yayında.</p>
+                <div class="actions reveal">
+                    <a href="#uygulamalar" class="btn btn-dark"><span data-i18n="hero.ctaApps">Uygulamalarımı
+                            gör</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
+                    <a href="mart_2026_cv.pdf" download class="btn"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span
+                            data-i18n="hero.ctaCV">CV indir</span></a>
+                </div>
+                <div class="proof reveal">
+                    <div class="stack" aria-hidden="true">
+                        <img src="img/apps/tarifly.png" alt="" width="40" height="40" />
+                        <img src="img/apps/tasbaz.png" alt="" width="40" height="40" />
+                        <img src="img/apps/odeselim.png" alt="" width="40" height="40" />
+                        <img src="img/apps/yanyana.png" alt="" width="40" height="40" />
+                        <img src="img/apps/kelimebaz.png" alt="" width="40" height="40" />
                     </div>
-                    <p class="hero-desc" data-i18n="index.heroDesc">
-                        Bandırma Onyedi Eylül Üniversitesi Yazılım Mühendisliği 3. sınıf öğrencisiyim.
-                        Flutter/Dart ile mobil uygulamalar ve HTML/CSS/JS ile modern web projeleri geliştiriyorum.
-                        Kullanıcı dostu, değer üreten yazılımlar inşa etmeyi seviyorum.
-                    </p>
-                    <div class="hero-actions">
-                        <a href="projects.html" class="btn btn-primary">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-                                viewBox="0 0 24 24">
-                                <path d="M3 7l9-4 9 4v10l-9 4-9-4V7z" />
-                            </svg>
-                            <span data-i18n="index.btnProjects">Projelerimi Gör</span>
-                        </a>
-                        <a href="contact.html" class="btn btn-outline">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-                                viewBox="0 0 24 24">
-                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                            </svg>
-                            <span data-i18n="index.btnContact">İletişime Geç</span>
-                        </a>
-                        <a href="mart_2026_cv.pdf" download class="btn btn-outline">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-                                viewBox="0 0 24 24">
-                                <path d="M12 5v14m7-7l-7 7-7-7" />
-                            </svg>
-                            <span data-i18n="index.btnCV">CV İndir</span>
-                        </a>
-                    </div>
+                    <span data-i18n="hero.proof">5 mobil uygulama · 2'si yayında · 3'ü yakında</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Apps ── -->
+        <section id="uygulamalar" aria-labelledby="apps-title">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <h2 id="apps-title" data-i18n="apps.title">Uygulamalar</h2>
+                    <p data-i18n="apps.intro">Her birini fikirden mağazaya kadar tek başıma götürdüm: tasarım, kod,
+                        sunucu ve yayın.</p>
                 </div>
 
-                <!-- Photo -->
-                <div class="hero-photo-wrap fade-up fade-up-delay-2">
-                    <div class="hero-photo-ring">
-                        <div class="hero-photo-inner monogram" aria-hidden="true">SK</div>
+                <!-- Tarifly -->
+                <article class="feature reveal" id="tarifly">
+                    <div>
+                        <div class="app-id">
+                            <img src="img/apps/tarifly.png" alt="" width="56" height="56" />
+                            <div>
+                                <h3>Tarifly</h3>
+                                <span class="status" data-i18n="apps.live">App Store ve Google Play'de</span>
+                            </div>
+                        </div>
+                        <p class="desc" data-i18n="apps.tariflyDesc">Tariflerini klasörlerde düzenleyebildiğin, yemek
+                            yaparken adım adım takip edebildiğin ve yapay zekâyla yeni tarif üretebildiğin kişisel
+                            tarif defteri.</p>
+                        <ul class="points">
+                            <li data-i18n="apps.tariflyP1">Dolaptakilerden yapay zekâyla tarif üretme</li>
+                            <li data-i18n="apps.tariflyP2">Yemek yapma modu ve alışveriş listesi</li>
+                            <li data-i18n="apps.tariflyP3">6 dil, premium abonelik ve reklam modeli</li>
+                        </ul>
+                        <p class="tech">Flutter · Firebase · Node.js · RevenueCat · AdMob</p>
+                        <div class="links">
+                            <a class="btn" href="https://apps.apple.com/tr/app/id6759447259" target="_blank"
+                                rel="noopener">App Store</a>
+                            <a class="btn"
+                                href="https://play.google.com/store/apps/details?id=com.sudekazan.tarif_defteri_yeni"
+                                target="_blank" rel="noopener">Google Play</a>
+                            <a class="btn" href="https://github.com/sudekazan/tarifDefteri" target="_blank"
+                                rel="noopener">GitHub</a>
+                        </div>
                     </div>
-                    <div class="floating-badge b1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg> Flutter & Dart</div>
-                    <div class="floating-badge b2"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> Web Dev</div>
+                    <div class="shots">
+                        <div class="shot"><img src="img/shots/tarifly-1.jpg" alt="Tarifly: Bugün ne pişirsem ekranı"
+                                data-i18n-alt="apps.tariflyAlt1" loading="lazy" width="540" height="1170" /></div>
+                        <div class="shot"><img src="img/shots/tarifly-2.jpg" alt="Tarifly: yemek yapma modu"
+                                data-i18n-alt="apps.tariflyAlt2" loading="lazy" width="540" height="1170" /></div>
+                    </div>
+                </article>
+
+                <!-- Taşbaz -->
+                <article class="feature reveal" id="tasbaz">
+                    <div>
+                        <div class="app-id">
+                            <img src="img/apps/tasbaz.png" alt="" width="56" height="56" />
+                            <div>
+                                <h3>Taşbaz</h3>
+                                <span class="status" data-i18n="apps.live">App Store ve Google Play'de</span>
+                            </div>
+                        </div>
+                        <p class="desc" data-i18n="apps.tasbazDesc">Istakanın fotoğrafını çekince taşları yapay
+                            zekâyla okuyup 101 Okey ve Düz Okey için el hesabını yapan uygulama.</p>
+                        <ul class="points">
+                            <li data-i18n="apps.tasbazP1">Fotoğraftan taş tanıma</li>
+                            <li data-i18n="apps.tasbazP2">Çevrimdışı çalışan, testlerle korunan kural motoru</li>
+                            <li data-i18n="apps.tasbazP3">Kendi sunucumda Docker ile çalışan API</li>
+                        </ul>
+                        <p class="tech">Flutter · Node.js · Docker · AdMob</p>
+                        <div class="links">
+                            <a class="btn" href="https://apps.apple.com/tr/app/id6772588073" target="_blank"
+                                rel="noopener">App Store</a>
+                            <a class="btn" href="https://play.google.com/store/apps/details?id=com.sudekazan.okey_hesap"
+                                target="_blank" rel="noopener">Google Play</a>
+                            <a class="btn" href="https://github.com/sudekazan/okey_hesap" target="_blank"
+                                rel="noopener">GitHub</a>
+                        </div>
+                    </div>
+                    <div class="shots">
+                        <div class="shot"><img src="img/shots/tasbaz-1.jpg" alt="Taşbaz: fotoğraftan el hesabı"
+                                data-i18n-alt="apps.tasbazAlt1" loading="lazy" width="540" height="1170" /></div>
+                        <div class="shot"><img src="img/shots/tasbaz-2.jpg" alt="Taşbaz: açabilir mi ekranı"
+                                data-i18n-alt="apps.tasbazAlt2" loading="lazy" width="540" height="1170" /></div>
+                    </div>
+                </article>
+
+                <p class="label sub reveal" data-i18n="apps.labelSoon">Yakında</p>
+                <div class="grid3">
+                    <article class="card reveal" id="odeselim">
+                        <div class="shot"><img src="img/shots/odeselim-1.jpg" alt="Ödeşelim ana ekranı"
+                                data-i18n-alt="apps.odeselimAlt" loading="lazy" width="540" height="1173" /></div>
+                        <div class="app-id">
+                            <img src="img/apps/odeselim.png" alt="" width="44" height="44" />
+                            <div>
+                                <h3>Ödeşelim</h3>
+                                <span class="status soon" data-i18n="apps.review">App Store incelemesinde</span>
+                            </div>
+                        </div>
+                        <p data-i18n="apps.odeselimDesc">Ev arkadaşları arasında kira, fatura ve market giderlerini
+                            adil bölüştüren uygulama.</p>
+                        <a class="more" href="https://github.com/sudekazan/ev_arkadasligi" target="_blank"
+                            rel="noopener" data-i18n="apps.source">Kaynak kod →</a>
+                    </article>
+                    <article class="card reveal" id="yanyana">
+                        <div class="shot"><img src="img/shots/yanyana-1.jpg" alt="Yanyana aşk sayacı ekranı"
+                                data-i18n-alt="apps.yanyanaAlt" loading="lazy" width="540" height="960" /></div>
+                        <div class="app-id">
+                            <img src="img/apps/yanyana.png" alt="" width="44" height="44" />
+                            <div>
+                                <h3>Yanyana</h3>
+                                <span class="status soon" data-i18n="apps.soon">Yakında</span>
+                            </div>
+                        </div>
+                        <p data-i18n="apps.yanyanaDesc">Uzak mesafede ya da aynı evde yaşayan çiftler için ortak anı,
+                            plan ve hayal uygulaması.</p>
+                        <a class="more" href="https://github.com/sudekazan/ciftapp" target="_blank" rel="noopener"
+                            data-i18n="apps.source">Kaynak kod →</a>
+                    </article>
+                    <article class="card reveal" id="kelimebaz">
+                        <div class="shot">
+                            <div class="placeholder"><img src="img/apps/kelimebaz.png" alt="" width="96"
+                                    height="96" /></div>
+                        </div>
+                        <div class="app-id">
+                            <img src="img/apps/kelimebaz.png" alt="" width="44" height="44" />
+                            <div>
+                                <h3>Kelimebaz</h3>
+                                <span class="status soon" data-i18n="apps.soon">Yakında</span>
+                            </div>
+                        </div>
+                        <p data-i18n="apps.kelimebazDesc">Arkadaşlarla oynanan, internetsiz çalışan kelime anlatma
+                            oyunu.</p>
+                        <a class="more" href="https://github.com/sudekazan/Tabu-Oyunu" target="_blank" rel="noopener"
+                            data-i18n="apps.source">Kaynak kod →</a>
+                    </article>
+                </div>
+
+                <p class="label sub reveal" data-i18n="apps.labelWeb">Web</p>
+                <div class="rows">
+                    <div class="row reveal" id="htm-moda">
+                        <span class="when" data-i18n="apps.webKind">Kurumsal site</span>
+                        <div>
+                            <div class="title">HTM Moda</div>
+                            <p data-i18n="apps.htmDesc">Bir butik mağaza için responsive tanıtım ve e-ticaret arayüzü.
+                            </p>
+                        </div>
+                        <div class="links">
+                            <a class="btn" href="https://htmmoda.com.tr" target="_blank" rel="noopener">htmmoda.com.tr</a>
+                            <a class="btn" href="https://github.com/sudekazan/butik_magaza_web" target="_blank"
+                                rel="noopener">GitHub</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- ── Quick Nav Cards ── -->
-        <div class="quick-nav">
-            <p class="quick-nav-title" data-i18n="index.exploreTitle">Keşfet</p>
-            <div class="quick-nav-grid">
-                <a href="about.html" class="quick-card fade-up">
-                    <div class="quick-card-icon"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-                    <div>
-                        <span data-i18n="index.qAbout">Hakkımda</span>
-                        <small data-i18n="index.qAboutSub">Eğitim & Beceriler</small>
+        <!-- ── About ── -->
+        <section id="hakkimda" aria-labelledby="about-title">
+            <div class="wrap about">
+                <h2 class="reveal" id="about-title" data-i18n="about.title">Hakkımda</h2>
+                <div class="reveal">
+                    <p class="big" data-i18n="about.text">Bandırma Onyedi Eylül Üniversitesi'nde Yazılım Mühendisliği
+                        okuyorum. Bir fikri <span class="serif">insanların gerçekten kullanabileceği</span> bir
+                        uygulamaya dönüştürmeyi seviyorum; tasarımı, kodu, sunucuyu ve mağaza sürecini kendim
+                        yürütüyorum.</p>
+                    <div class="skills">
+                        <div>
+                            <h3 class="label" data-i18n="about.catMobile">Mobil</h3>
+                            <ul>
+                                <li>Flutter, Dart</li>
+                                <li>Firebase</li>
+                                <li>RevenueCat, AdMob</li>
+                                <li>App Store, Google Play</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="label" data-i18n="about.catWeb">Web ve sunucu</h3>
+                            <ul>
+                                <li>HTML, CSS, JavaScript</li>
+                                <li>Node.js</li>
+                                <li>Docker</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="label" data-i18n="about.catOther">Diğer</h3>
+                            <ul>
+                                <li>Git, GitHub Actions</li>
+                                <li data-i18n="about.uiux">UI/UX tasarım</li>
+                                <li data-i18n="about.algo">Algoritmalar</li>
+                            </ul>
+                        </div>
                     </div>
-                </a>
-                <a href="experience.html" class="quick-card fade-up fade-up-delay-1">
-                    <div class="quick-card-icon"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
-                    <div>
-                        <span data-i18n="index.qExp">Staj</span>
-                        <small data-i18n="index.qExpSub">Qapgan Mühendislik</small>
-                    </div>
-                </a>
-                <a href="projects.html" class="quick-card fade-up fade-up-delay-2">
-                    <div class="quick-card-icon"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
-                    <div>
-                        <span data-i18n="index.qProjects">Projeler</span>
-                        <small data-i18n="index.qProjectsSub">6 proje · 3 canlı</small>
-                    </div>
-                </a>
-                <a href="contact.html" class="quick-card fade-up fade-up-delay-3">
-                    <div class="quick-card-icon"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
-                    <div>
-                        <span data-i18n="index.qContact">İletişim</span>
-                        <small data-i18n="index.qContactSub">Bana ulaşın</small>
-                    </div>
-                </a>
+                </div>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <!-- ── Footer ── -->
+        <!-- ── Experience ── -->
+        <section id="deneyim" aria-labelledby="exp-title">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <h2 id="exp-title" data-i18n="exp.title">Deneyim ve eğitim</h2>
+                </div>
+                <div class="rows">
+                    <div class="row reveal">
+                        <span class="when" data-i18n="exp.internDate">Haziran – Ağustos 2023</span>
+                        <div>
+                            <div class="title" data-i18n="exp.internTitle">Yazılım Stajyeri · Qapgan Mühendislik A.Ş.
+                            </div>
+                            <p data-i18n="exp.internDesc">Bir radyo yayın platformu için responsive web sitesi
+                                geliştirdim; Node.js ile ses oynatma özelliklerinin sunucu ve arayüz entegrasyonunu
+                                kurdum.</p>
+                        </div>
+                    </div>
+                    <div class="row reveal">
+                        <span class="when" data-i18n="exp.eduDate">2023 – devam</span>
+                        <div>
+                            <div class="title" data-i18n="exp.eduTitle">Yazılım Mühendisliği · Bandırma Onyedi Eylül
+                                Üniversitesi</div>
+                            <p data-i18n="exp.eduDesc">Lisans öğrencisi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Contact ── -->
+        <section id="iletisim" class="contact" aria-labelledby="contact-title">
+            <div class="wrap contact-grid">
+                <div>
+                    <p class="label reveal" data-i18n="contact.label">İletişim</p>
+                    <h2 class="reveal" id="contact-title" data-i18n="contact.title">Birlikte <span class="serif">bir
+                            şey</span> yapalım.</h2>
+                    <a class="mail reveal" href="mailto:sudekazan1907@gmail.com">sudekazan1907@gmail.com</a>
+                    <div class="actions reveal">
+                        <a class="btn" href="https://www.linkedin.com/in/sude-kazan-0478b9297/" target="_blank"
+                            rel="noopener">LinkedIn</a>
+                        <a class="btn" href="https://github.com/sudekazan" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="form-card reveal">
+                    <h3 data-i18n="contact.formTitle">Mesaj gönder</h3>
+                    <form id="contact-form" action="https://formspree.io/f/xojkzzze" method="POST" novalidate>
+                        <div class="form-group">
+                            <label for="name" data-i18n="contact.lblName">Adınız</label>
+                            <input type="text" id="name" name="name" autocomplete="name"
+                                data-i18n-placeholder="contact.phName" placeholder="Ayşe Yılmaz" required />
+                            <span class="form-error" data-i18n="contact.errName">Lütfen adınızı girin.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-i18n="contact.lblEmail">E-posta adresiniz</label>
+                            <input type="email" id="email" name="_replyto" autocomplete="email"
+                                data-i18n-placeholder="contact.phEmail" placeholder="ornek@email.com" required />
+                            <span class="form-error" data-i18n="contact.errEmail">Lütfen geçerli bir e-posta
+                                girin.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject" data-i18n="contact.lblSubject">Konu</label>
+                            <input type="text" id="subject" name="subject" data-i18n-placeholder="contact.phSubject"
+                                placeholder="Staj, proje ya da iş birliği" required />
+                            <span class="form-error" data-i18n="contact.errSubject">Lütfen konu girin.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-i18n="contact.lblMsg">Mesajınız</label>
+                            <textarea id="message" name="message" rows="5" data-i18n-placeholder="contact.phMsg"
+                                placeholder="Merhaba Sude, seninle..." required></textarea>
+                            <span class="form-error" data-i18n="contact.errMsg">Lütfen mesajınızı yazın.</span>
+                        </div>
+                        <button type="submit" class="btn btn-dark btn-block"><span
+                                data-i18n="contact.btnSend">Gönder</span></button>
+                    </form>
+                    <p id="form-success" class="form-msg ok" role="status" hidden data-i18n="contact.successMsg">Mesajınız
+                        alındı. En kısa sürede geri döneceğim.</p>
+                    <p id="form-send-error" class="form-msg err" role="alert" hidden></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
     <footer>
-        <div class="footer-links">
-            <a href="about.html" data-i18n="nav.about">Hakkımda</a>
-            <a href="experience.html" data-i18n="nav.experience">Staj</a>
-            <a href="projects.html" data-i18n="nav.projects">Projeler</a>
-            <a href="contact.html" data-i18n="nav.contact">İletişim</a>
-            <a href="https://www.linkedin.com/in/sude-kazan-0478b9297/" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://github.com/sudekazan" target="_blank" rel="noopener">GitHub</a>
+        <div class="wrap">
+            <span data-i18n="common.rights">© 2026 Sude Kazan</span>
+            <span class="foot-links">
+                <a href="#uygulamalar" data-i18n="nav.apps">Uygulamalar</a>
+                <a href="https://www.linkedin.com/in/sude-kazan-0478b9297/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://github.com/sudekazan" target="_blank" rel="noopener">GitHub</a>
+            </span>
         </div>
-        <p data-i18n="footer.rights">© 2026 <strong>Sude Kazan</strong> — Tüm hakları saklıdır.</p>
     </footer>
 
     <script src="js/translations.js"></script>
