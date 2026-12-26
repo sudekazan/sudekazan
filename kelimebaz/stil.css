@@ -1,0 +1,49 @@
+/* Uygulamanın kil (clay) görünümü: kalın kenarlık, düz ofset gölge, mor/turuncu */
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(font/Fredoka-SemiBold.ttf)}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(font/Fredoka-Bold.ttf)}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(font/Nunito-Regular.ttf)}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(font/Nunito-Bold.ttf)}
+:root{--mor:#6a1b9a;--mor-koyu:#4a1172;--mor-acik:#ede1f7;--turuncu:#ff7043;--turuncu-koyu:#d84315;--yazi:#2d2a3e}
+*{box-sizing:border-box}
+body{margin:0;font:400 1.0625rem/1.6 Nunito,system-ui,sans-serif;color:var(--yazi);background:#fff8f4}
+h1,h2{font-family:Fredoka,system-ui,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+.sinir{max-width:1040px;margin:0 auto;padding-left:24px;padding-right:24px}
+
+.acilis{background:linear-gradient(155deg,var(--mor),#8e3a86 55%,#c8553d);color:#fff;overflow:hidden}
+.acilis-ic{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:64px}
+.acilis-yazi{padding-bottom:64px}
+.logo{display:block;margin-left:-8px}
+h1{font-size:clamp(2.75rem,8vw,4.5rem);font-weight:700;margin-top:16px}
+.slogan{font:600 clamp(1.25rem,3vw,1.625rem)/1.3 Fredoka,system-ui,sans-serif;margin:12px 0 0;max-width:22em;text-wrap:balance}
+.acilis-yazi p:not(.slogan){margin:12px 0 0;max-width:34em;text-wrap:pretty}
+.telefon{display:block;justify-self:center;align-self:end;width:min(300px,100%);height:auto;aspect-ratio:300/500;object-fit:cover;object-position:top;border:8px solid #21102f;border-bottom:0;border-radius:40px 40px 0 0}
+.indir{display:inline-block;margin-top:28px;padding:14px 28px;font:600 1.1875rem/1.3 Fredoka,system-ui,sans-serif;color:var(--mor-koyu);background:#fff;text-decoration:none;border:3px solid var(--mor-koyu);border-radius:18px;box-shadow:0 5px 0 var(--mor-koyu)}
+.indir:active{transform:translateY(4px);box-shadow:0 1px 0 var(--mor-koyu)}
+a:focus-visible{outline:3px solid var(--turuncu);outline-offset:4px;border-radius:6px}
+.indir:focus-visible{outline-color:#fff;border-radius:18px}
+
+main h2{color:var(--mor);font-size:1.75rem;font-weight:700}
+section{margin-top:64px}
+.adimlar{list-style:none;counter-reset:adim;margin:24px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}
+.adimlar li{counter-increment:adim;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+.adimlar li::before{content:counter(adim);display:grid;place-items:center;height:44px;font:700 1.25rem/1 Fredoka,system-ui,sans-serif;color:var(--mor);background:var(--mor-acik);border:2.5px solid var(--mor-koyu);border-radius:14px;box-shadow:0 3px 0 var(--mor-koyu)}
+.planlar{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.kart{background:#fff;border:3px solid var(--mor-koyu);border-radius:24px;box-shadow:0 6px 0 var(--mor-koyu);padding:28px}
+.kart.premium{border-color:var(--turuncu-koyu);box-shadow:0 6px 0 var(--turuncu-koyu)}
+.kart h2{font-size:1.5rem}
+.kart.premium h2{color:var(--turuncu-koyu)}
+.kart ul{margin:14px 0 0;padding-left:1.2em}
+.kart li+li{margin-top:8px}
+
+footer{margin-top:64px;padding-top:24px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px}
+footer p{margin:0}
+footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
+footer a{color:var(--mor);font-weight:700;padding:10px 0}
+
+@media (max-width:720px){
+  .acilis-ic{grid-template-columns:1fr;gap:40px;padding-top:40px}
+  .acilis-yazi{padding-bottom:0}
+  .telefon{width:260px}
+  .adimlar,.planlar{grid-template-columns:1fr}
+  section{margin-top:48px}
+}
