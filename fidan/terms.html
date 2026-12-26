@@ -10,6 +10,8 @@
 <link rel="alternate" hreflang="tr" href="https://sudenurkazan.com.tr/fidan/kosullar.html">
 <link rel="icon" href="ikon.png">
 <link rel="stylesheet" href="stil.css">
+<script>/* Uygulama bu adresi açar: dili Türkçe olana Türkçe sayfa gösterilir, #en ile gelen İngilizcede kalır */
+if(/^tr/i.test(navigator.language)&&location.hash!=='#en')location.replace('kosullar.html')</script>
 </head>
 <body>
 <header>
@@ -66,7 +68,7 @@
 
 <section>
 <h2>Your data</h2>
-<p>If you haven't signed in, your data is only on your device; we can't recover it if you lose your phone or remove the app. The <a href="privacy.html">Privacy Policy</a> explains how we handle your data.</p>
+<p>If you haven't signed in, your data is only on your device; we can't recover it if you lose your phone or remove the app. The <a href="privacy.html#en">Privacy Policy</a> explains how we handle your data.</p>
 </section>
 
 <section>
@@ -91,7 +93,7 @@
 </main>
 
 <footer>
-<a href="privacy.html">Privacy Policy</a>
+<a href="privacy.html#en">Privacy Policy</a>
 <p>© 2026 Sude Kazan</p>
 </footer>
 </body>

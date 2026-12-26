@@ -10,6 +10,8 @@
 <link rel="alternate" hreflang="tr" href="https://sudenurkazan.com.tr/fidan/gizlilik.html">
 <link rel="icon" href="ikon.png">
 <link rel="stylesheet" href="stil.css">
+<script>/* Uygulama bu adresi açar: dili Türkçe olana Türkçe sayfa gösterilir, #en ile gelen İngilizcede kalır */
+if(/^tr/i.test(navigator.language)&&location.hash!=='#en')location.replace('gizlilik.html')</script>
 </head>
 <body>
 <header>
@@ -149,7 +151,7 @@
 </main>
 
 <footer>
-<a href="terms.html">Terms of Use</a>
+<a href="terms.html#en">Terms of Use</a>
 <p>© 2026 Sude Kazan</p>
 </footer>
 </body>
