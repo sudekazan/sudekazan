@@ -597,6 +597,71 @@ section {
     margin-top: 2px;
 }
 
+/* ── Project pages ── */
+.project section {
+    padding: 56px 0;
+}
+
+.project section p {
+    max-width: 62ch;
+}
+
+.project section h3 {
+    margin-bottom: 12px;
+}
+
+.back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 24px;
+    font-size: 15px;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.back:hover {
+    color: var(--text);
+}
+
+.project .note {
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.arch {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.arch ul {
+    flex: 1;
+    display: grid;
+    gap: 12px;
+}
+
+.arch li {
+    display: grid;
+    gap: 4px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+.arch li span {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.arch .ok::before {
+    content: '→';
+    color: var(--muted);
+}
+
 /* ── About ── */
 .about {
     display: grid;
@@ -869,6 +934,19 @@ footer a:hover {
     .row {
         grid-template-columns: 1fr;
         gap: 6px;
+    }
+
+    .arch {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .arch .ok {
+        text-align: center;
+    }
+
+    .arch .ok::before {
+        content: '↓';
     }
 
     .row .links {
