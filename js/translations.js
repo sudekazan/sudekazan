@@ -38,6 +38,7 @@ window.TRANSLATIONS = {
         title: { tr: 'Uygulamalar', en: 'Apps' },
         intro: { tr: 'Her birini fikirden mağazaya kadar tek başıma götürdüm: tasarım, kod, sunucu ve yayın.', en: 'I took each one from idea to store on my own: design, code, backend and release.' },
         live: { tr: 'App Store ve Google Play\'de', en: 'On the App Store and Google Play' },
+        liveIos: { tr: 'App Store\'da', en: 'On the App Store' },
         review: { tr: 'App Store incelemesinde', en: 'In App Store review' },
         soon: { tr: 'Yakında', en: 'Coming soon' },
         labelSoon: { tr: 'Yakında', en: 'Coming soon' },
