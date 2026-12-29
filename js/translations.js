@@ -44,6 +44,7 @@ window.TRANSLATIONS = {
         labelMore: { tr: 'Diğer uygulamalar', en: 'More apps' },
         labelWeb: { tr: 'Web', en: 'Web' },
         source: { tr: 'Kaynak kod →', en: 'Source code →' },
+        story: { tr: 'Nasıl yapıldı?', en: 'How it was built' },
         webKind: { tr: 'Kurumsal site', en: 'Business website' },
 
         hatirlaStatus: { tr: 'Bitirme projesi · geliştiriliyor', en: 'Graduation project · in development' },
