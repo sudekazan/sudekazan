@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sude Kazan | Mobil uygulama geliştirici</title>
     <meta name="description"
-        content="Sude Kazan — Flutter ve Firebase ile uçtan uca mobil uygulamalar geliştiren Yazılım Mühendisliği öğrencisi. Tarifly, Taşbaz, Ödeşelim, Yanyana ve Kelimebaz." />
+        content="Sude Kazan — mobil ve web uygulamaları geliştiren Yazılım Mühendisliği öğrencisi. Hatırla, QR Restoran Sipariş Sistemi, Tarifly, Taşbaz ve Kelimebaz." />
     <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -17,7 +17,7 @@
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:title" content="Sude Kazan | Mobil uygulama geliştirici" />
     <meta property="og:description"
-        content="Flutter ve Firebase ile uçtan uca mobil uygulamalar. Beş uygulamanın ikisi App Store ve Google Play'de yayında." />
+        content="Tasarımdan yayına kadar yürüttüğüm mobil ve web uygulamaları. Tarifly, Taşbaz ve Kelimebaz App Store'da yayında." />
     <meta property="og:url" content="https://sudenurkazan.com.tr/" />
     <meta property="og:image" content="https://sudenurkazan.com.tr/img/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -28,7 +28,7 @@
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" />
     <script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('sk-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}setTimeout(function(){if(!window.SK_READY)d.classList.remove('js')},2500)})(document.documentElement);</script>
-    <link rel="stylesheet" href="css/style.css?v=2" />
+    <link rel="stylesheet" href="css/style.css?v=3" />
 </head>
 
 <body>
@@ -60,9 +60,8 @@
                         data-i18n="hero.eyebrow">Yeni fırsatlara açığım · Yazılım Mühendisliği öğrencisi</span></p>
                 <h1 class="reveal" data-i18n="hero.title">Fikirden mağazaya, <span class="serif">uçtan uca</span>
                     mobil uygulamalar.</h1>
-                <p class="lead reveal" data-i18n="hero.lead">Ben Sude. Flutter ve Firebase ile uygulamaları
-                    tasarımından yayınına kadar tek başıma geliştiriyorum. Beş uygulamamın ikisi App Store ve Google
-                    Play'de yayında.</p>
+                <p class="lead reveal" data-i18n="hero.lead">Ben Sude. Mobil ve web uygulamalarını tasarımdan yayına
+                    kadar yürütüyorum; geliştirmede yapay zekâ araçları kullanıyorum.</p>
                 <div class="actions reveal">
                     <a href="#uygulamalar" class="btn btn-dark"><span data-i18n="hero.ctaApps">Uygulamalarımı
                             gör</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
@@ -73,11 +72,9 @@
                     <div class="stack" aria-hidden="true">
                         <img src="img/apps/tarifly.png" alt="" width="40" height="40" />
                         <img src="img/apps/tasbaz.png" alt="" width="40" height="40" />
-                        <img src="img/apps/odeselim.png" alt="" width="40" height="40" />
-                        <img src="img/apps/yanyana.png" alt="" width="40" height="40" />
                         <img src="img/apps/kelimebaz.png" alt="" width="40" height="40" />
                     </div>
-                    <span data-i18n="hero.proof">5 mobil uygulama · 2'si yayında · 3'ü yakında</span>
+                    <span data-i18n="hero.proof">Tarifly, Taşbaz ve Kelimebaz App Store'da yayında</span>
                 </div>
             </div>
         </div>
@@ -87,9 +84,78 @@
             <div class="wrap">
                 <div class="sec-head reveal">
                     <h2 id="apps-title" data-i18n="apps.title">Uygulamalar</h2>
-                    <p data-i18n="apps.intro">Her birini fikirden mağazaya kadar tek başıma götürdüm: tasarım, kod,
-                        sunucu ve yayın.</p>
+                    <p data-i18n="apps.intro">Tasarım, kod, sunucu ve yayın adımlarını yürütüyorum; geliştirmede yapay
+                        zekâ araçları kullanıyorum.</p>
                 </div>
+
+                <!-- Hatırla -->
+                <article class="feature reveal" id="hatirla">
+                    <div>
+                        <div class="app-id">
+                            <img src="img/apps/hatirla.png" alt="" width="56" height="56" />
+                            <div>
+                                <h3>Hatırla</h3>
+                                <span class="status soon" data-i18n="apps.hatirlaStatus">Bitirme projesi ·
+                                    geliştiriliyor</span>
+                            </div>
+                        </div>
+                        <p class="desc" data-i18n="apps.hatirlaDesc">60 yaş ve üzeri kişilerin evde 14 gün boyunca,
+                            günde yaklaşık 5 dakika kullanması için tasarlanan, dört kısa görevle bilişsel değişimi
+                            ölçen araştırma uygulaması. Tanı koymaz; ölçümleri henüz klinik olarak doğrulanmadı.</p>
+                        <ul class="points">
+                            <li data-i18n="apps.hatirlaP1">Okuma ya da rakam bilgisi gerektirmeyen, sesli yönergeli
+                                görevler</li>
+                            <li data-i18n="apps.hatirlaP2">İnternetsiz de çalışan mobil uygulama</li>
+                            <li data-i18n="apps.hatirlaP3">Doktor ve araştırmacı için web paneli ve PDF rapor</li>
+                        </ul>
+                        <p class="tech">Flutter · Python · FastAPI · PostgreSQL</p>
+                        <div class="links">
+                            <a class="btn" href="https://github.com/sudekazan/hatirla" target="_blank"
+                                rel="noopener">GitHub</a>
+                        </div>
+                    </div>
+                    <div class="shots single">
+                        <div class="shot">
+                            <div class="placeholder"><img src="img/apps/hatirla.png" alt="" width="96"
+                                    height="96" /></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- QR Restoran -->
+                <article class="feature reveal" id="restoran">
+                    <div>
+                        <div class="app-id">
+                            <img src="img/apps/restoran.png" alt="" width="56" height="56" />
+                            <div>
+                                <h3 data-i18n="apps.restoranTitle">QR Restoran Sipariş Sistemi</h3>
+                                <span class="status soon" data-i18n="apps.restoranStatus">Yayında değil · demo veriyle
+                                    çalışıyor</span>
+                            </div>
+                        </div>
+                        <p class="desc" data-i18n="apps.restoranDesc">Müşterinin masadaki QR kodu okutup sipariş
+                            verdiği, garson çağırdığı ve hesabı ödediği; restoranın siparişleri canlı izlediği web
+                            uygulaması. Demoda ödemeler sahte.</p>
+                        <ul class="points">
+                            <li data-i18n="apps.restoranP1">Anında güncellenen sipariş ekranı</li>
+                            <li data-i18n="apps.restoranP2">Birden çok restoran; verilerin ayrı kaldığını deneyen
+                                testler</li>
+                            <li data-i18n="apps.restoranP3">Menü, masa, kullanıcı ve rapor yönetimi</li>
+                        </ul>
+                        <p class="tech">React · Node.js · Express · MongoDB · Socket.IO</p>
+                        <div class="links">
+                            <a class="btn" href="https://github.com/sudekazan/restorantMenuWeb" target="_blank"
+                                rel="noopener">GitHub</a>
+                        </div>
+                    </div>
+                    <div class="shots">
+                        <div class="shot"><img src="img/shots/restoran-1.jpg" alt="QR Restoran: müşteri menüsü"
+                                data-i18n-alt="apps.restoranAlt1" loading="lazy" width="750" height="1440" /></div>
+                        <div class="shot"><img src="img/shots/restoran-2.jpg"
+                                alt="QR Restoran: personel ekranında yeni siparişler"
+                                data-i18n-alt="apps.restoranAlt2" loading="lazy" width="326" height="660" /></div>
+                    </div>
+                </article>
 
                 <!-- Tarifly -->
                 <article class="feature reveal" id="tarifly">
@@ -159,7 +225,7 @@
                     </div>
                 </article>
 
-                <p class="label sub reveal" data-i18n="apps.labelSoon">Yakında</p>
+                <p class="label sub reveal" data-i18n="apps.labelMore">Diğer uygulamalar</p>
                 <div class="grid3">
                     <article class="card reveal" id="odeselim">
                         <div class="shot"><img src="img/shots/odeselim-1.jpg" alt="Ödeşelim ana ekranı"
@@ -200,7 +266,7 @@
                             <img src="img/apps/kelimebaz.png" alt="" width="44" height="44" />
                             <div>
                                 <h3>Kelimebaz</h3>
-                                <span class="status soon" data-i18n="apps.soon">Yakında</span>
+                                <span class="status" data-i18n="apps.liveIos">App Store'da</span>
                             </div>
                         </div>
                         <p data-i18n="apps.kelimebazDesc">Arkadaşlarla oynanan, internetsiz çalışan kelime anlatma
@@ -216,8 +282,8 @@
                         <span class="when" data-i18n="apps.webKind">Kurumsal site</span>
                         <div>
                             <div class="title">HTM Moda</div>
-                            <p data-i18n="apps.htmDesc">Bir butik mağaza için responsive tanıtım ve e-ticaret arayüzü.
-                            </p>
+                            <p data-i18n="apps.htmDesc">Bir butik mağaza için ürün kataloğu ve yönetim paneli. Sunucusu Node.js
+                                ve Express, veritabanı MongoDB.</p>
                         </div>
                         <div class="links">
                             <a class="btn" href="https://github.com/sudekazan/butik_magaza_web" target="_blank"
@@ -235,7 +301,7 @@
                 <div class="reveal">
                     <p class="big" data-i18n="about.text">Bandırma Onyedi Eylül Üniversitesi'nde Yazılım Mühendisliği
                         okuyorum. Bir fikri <span class="serif">insanların gerçekten kullanabileceği</span> bir
-                        uygulamaya dönüştürmeyi seviyorum; tasarımı, kodu, sunucuyu ve mağaza sürecini kendim
+                        uygulamaya dönüştürmeyi seviyorum; tasarımdan mağazaya kadar bütün süreci
                         yürütüyorum.</p>
                     <div class="skills">
                         <div>
@@ -362,7 +428,7 @@
         </div>
     </footer>
 
-    <script src="js/translations.js?v=3"></script>
+    <script src="js/translations.js?v=4"></script>
     <script src="js/script.js?v=2"></script>
 </body>
 

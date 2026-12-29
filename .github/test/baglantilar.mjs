@@ -36,7 +36,8 @@ async function dene(adres) {
             });
             sonuc = yanit.status;
             await yanit.body?.cancel();
-            if (sonuc < 500 || sonuc === 999) break;
+            if (sonuc !== 429 && (sonuc < 500 || sonuc === 999)) break;
+            if (sonuc === 429) await new Promise((tamam) => setTimeout(tamam, 5000));
         } catch (hata) {
             sonuc = hata.cause?.code ?? hata.name;
         }
@@ -47,8 +48,9 @@ async function dene(adres) {
 await Promise.all([...disBaglantilar].map(async ([adres, yerler]) => {
     const sonuc = await dene(adres);
     const yer = [...new Set(yerler)].join(', ');
-    // LinkedIn otomatik istekleri 999 ile reddeder; bağlantının durumu buradan anlaşılamaz.
-    if (sonuc === 999) console.log(`ELLE BAK  ${adres}  (${yer})`);
+    // 999: LinkedIn otomatik istekleri reddeder. 429: site çok sık sorulduğunu söylüyor.
+    // İkisinde de bağlantının durumu buradan anlaşılamaz.
+    if (sonuc === 999 || sonuc === 429) console.log(`ELLE BAK  ${adres}  (${yer})`);
     else if (!(sonuc >= 200 && sonuc < 400)) kirik.push(`${sonuc}  ${adres}  (${yer})`);
 }));
 

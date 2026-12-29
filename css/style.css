@@ -486,7 +486,20 @@ section {
     transform: translateY(32px);
 }
 
-/* ── Upcoming apps ── */
+/* Ekran görüntüsü olmayan proje: tek, yatay kutu */
+.shots.single {
+    grid-template-columns: 1fr;
+}
+
+.shots.single .shot {
+    aspect-ratio: 4 / 3;
+}
+
+.shots.single .placeholder {
+    background: #1f5f8f;
+}
+
+/* ── Other apps ── */
 .grid3 {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -509,14 +522,14 @@ section {
     border-radius: 14px;
 }
 
-.card .placeholder {
+.placeholder {
     height: 100%;
     display: grid;
     place-items: center;
     background: linear-gradient(160deg, #6d28d9, #ea580c);
 }
 
-.card .placeholder img {
+.shot .placeholder img {
     width: 96px;
     height: 96px;
     border-radius: 24px;
