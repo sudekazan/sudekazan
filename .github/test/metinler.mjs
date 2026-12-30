@@ -73,6 +73,12 @@ for (const [sayfa, icerikHtml] of sayfalar) {
     if (!icerikHtml.includes('name="viewport" content="width=device-width')) hatalar.push(`viewport yok (${sayfa})`);
 }
 
+// 7. "CV indir" güncel dosyayı gösteriyor, eski CV kalkmış
+const cv = html.match(/<a href="([^"]+)" download/)?.[1];
+if (cv !== 'sudenur-kazan-cv.pdf') hatalar.push(`CV bağlantısı eski: ${cv}`);
+if (!existsSync(join(kok, 'sudenur-kazan-cv.pdf'))) hatalar.push('yeni CV dosyası yok');
+if (existsSync(join(kok, 'mart_2026_cv.pdf'))) hatalar.push('eski CV hâlâ duruyor');
+
 if (hatalar.length) {
     console.error(`HATA (${hatalar.length}):\n  ${hatalar.join('\n  ')}`);
     process.exit(1);
