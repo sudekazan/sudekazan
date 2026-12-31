@@ -1,0 +1,61 @@
+/* Oyunun renkleri ve yazı tipleri: koyu turkuaz zemin, krem taşlar, logo kırmızısı */
+@font-face{font-family:Lora;font-weight:400 700;font-display:swap;src:url(font/Lora-VF.ttf)}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(font/Poppins-Regular.ttf)}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(font/Poppins-SemiBold.ttf)}
+:root{--zemin:#12506a;--cubuk:#0b3a4e;--tas:#fffaee;--kenar:#d3c3a4;--kirmizi:#a62b22;--yazi:#2e2620;--ikincil:#655a4e}
+*{box-sizing:border-box}
+body{margin:0;font:400 1.0625rem/1.65 Poppins,system-ui,sans-serif;color:var(--yazi);background:var(--tas);overflow-wrap:break-word}
+h1,h2{font-family:Lora,Georgia,serif;font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
+p{margin:12px 0 0;text-wrap:pretty}
+.sinir{width:100%;max-width:1040px;margin:0 auto;padding-left:24px;padding-right:24px}
+
+.ust{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:20px}
+.marka{display:flex;align-items:center;gap:12px;margin:0;font:700 1.5rem/1 Lora,Georgia,serif}
+.marka img{border-radius:10px}
+.dil{padding:10px 0;font-weight:600}
+a{color:var(--kirmizi);text-underline-offset:3px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+
+.acilis{background:var(--zemin);color:#fff;overflow:hidden}
+.acilis a{color:#fff}
+.acilis-ic{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.acilis-yazi{padding:40px 0 64px}
+.acilis h1{font-size:clamp(2.25rem,6vw,3.5rem)}
+.acilis p:not(.marka){max-width:34em;margin-top:20px}
+.acilis .yakinda{display:inline-block;margin-top:32px;padding:14px 24px;font-weight:600;background:var(--cubuk);border-radius:16px}
+.telefon{display:block;justify-self:center;align-self:end;width:min(300px,100%);height:auto;aspect-ratio:300/520;object-fit:cover;object-position:50% 45%;border:8px solid var(--yazi);border-bottom:0;border-radius:44px 44px 0 0}
+
+section{margin-top:64px}
+h2{font-size:1.75rem;color:var(--kirmizi)}
+.adimlar{list-style:none;counter-reset:adim;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.adimlar li{counter-increment:adim}
+.adimlar li::before{content:counter(adim);display:block;margin-bottom:8px;font:700 2rem/1 Lora,Georgia,serif;color:var(--zemin)}
+.motifler{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:32px 20px;text-align:center}
+.motifler li{display:flex;flex-direction:column;align-items:center;font-size:.9375rem;line-height:1.4;color:var(--ikincil)}
+.motifler strong{margin-top:14px;font-weight:600;font-size:1.0625rem;color:var(--yazi)}
+.tas{display:grid;place-items:center;width:92px;height:106px;background:#fffdf7;border:1.5px solid var(--kenar);border-radius:14px;box-shadow:0 5px 0 var(--kenar)}
+.tas img{display:block}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.liste{margin:12px 0 0;padding-left:1.2em}
+.liste li+li{margin-top:8px}
+.liste li::marker{color:var(--kirmizi)}
+
+.metin .sinir{max-width:44rem}
+.metin h1{margin-top:32px;font-size:clamp(2rem,7vw,2.75rem);color:var(--kirmizi)}
+.metin h2{font-size:1.375rem;color:var(--yazi)}
+.metin section{margin-top:36px}
+.tarih{color:var(--ikincil)}
+
+footer{margin-top:72px;padding-top:24px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px}
+footer p{margin:0}
+footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
+footer a{font-weight:600;padding:10px 0}
+
+@media (max-width:720px){
+  .acilis-ic{grid-template-columns:1fr;gap:0}
+  .acilis-yazi{padding:24px 0 40px}
+  .telefon{width:260px}
+  .adimlar,.iki{grid-template-columns:1fr}
+  .motifler{grid-template-columns:repeat(2,1fr)}
+  section{margin-top:48px}
+}
